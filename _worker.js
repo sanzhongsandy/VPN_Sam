@@ -741,7 +741,7 @@ async function get特洛伊Config(password, hostName, sub, UA, 请求CF反代IP,
     }
 
     if (userAgent.includes('mozilla') && !subParams.some(_searchParams => _url.searchParams.has(_searchParams))) {
-        return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>SamVPN</title><h1>SamVPN</h1><p>最多 5 个节点</p><p><a href="?b64">通用订阅</a> | <a href="?clash">Clash</a> | <a href="?singbox">sing-box</a> | <a href="?surge">Surge</a></p></html>';
+        return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>SamVPN</title><h1>SamVPN</h1><p>最多 10 个节点</p><p><a href="?b64">通用订阅</a> | <a href="?clash">Clash</a> | <a href="?singbox">sing-box</a> | <a href="?surge">Surge</a></p></html>';
     } else {
         if (typeof fetch != 'function') {
             return 'Error: fetch is not available in this environment.';
@@ -1031,7 +1031,7 @@ function isValidIPv4(address) {
 }
 
 function subAddresses(host, pw, userAgent, newAddressesapi, newAddressescsv) {
-    const uniqueAddresses = [...new Set([...addresses, ...newAddressesapi, ...newAddressescsv].map(value => value.trim()).filter(Boolean))].slice(0, 5);
+    const uniqueAddresses = [...new Set([...addresses, ...newAddressesapi, ...newAddressescsv].map(value => value.trim()).filter(Boolean))].slice(0, 10);
 
     const responseBody = uniqueAddresses.map(address => {
         let port = "-1";
@@ -1096,7 +1096,7 @@ function subAddresses(host, pw, userAgent, newAddressesapi, newAddressescsv) {
         return 特洛伊Link;
     }).join('\n');
 
-    return btoa([...new Set([...responseBody.split('\n'), ...link].map(value => value.trim()).filter(Boolean))].slice(0, 5).join('\n'));
+    return btoa([...new Set([...responseBody.split('\n'), ...link].map(value => value.trim()).filter(Boolean))].slice(0, 10).join('\n'));
 }
 
 async function getAddressesapi(api) {
